@@ -43,4 +43,4 @@ schemas:
 	$(RUN) python -m amx.report.schema --write
 
 contract redteam plugin-validate portability:
-	@echo "'make $@' arrives in a later milestone (see docs/ROLLER.md)"; exit 1
+	@echo "'make $@' arrives in a later milestone (see TODO.md)"; exit 1

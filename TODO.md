@@ -1,6 +1,44 @@
-# AutoMaX ROLLER: rolling build plan
+# AutoMaX build
 
-ROLLER is the living plan for building AutoMaX: the milestone status board, the next action, a file-by-file plan for the current milestone, and the corrections and risks the build has adopted. It is updated after every step. `HANDOFF.md` stays the spec; `docs/OQ.md` holds the owner's decisions.
+The milestone plan. HANDOFF.md is the spec, OQ.md holds the owner's decisions, ROLLER.md holds the work their rulings produce. The checklist is the at-a-glance view; the plan detail below it (moved here unchanged from `docs/ROLLER.md` on 2026-12-12) is the file-by-file plan and the record. Update both after every step.
+
+## Milestone A0 — harness core, no agents
+- [x] step 1 scaffold (fc04883)
+- [x] steps 2-3 `amx.spec`, `amx.loss` (4665327)
+- [x] steps 4-5 `amx.data`, `amx.split` (d1d6ad6, 07d7895, 3531562)
+- [x] step 6 `amx.cert` (a5dc278)
+- [x] steps 7-8 `amx.cert.aci`, `amx.sim` (81f5774)
+- [x] steps 9 and 11 trivial-model shim, `amx.report` (90beb0c, 6c277a5)
+- [x] step 10 `amx.profile` and the gate dataset packages (9463f17)
+- [x] steps 12-13 local warden, CLI (9703d60)
+- [x] step 14 datasets, domain-blind lint, gate runner (4b1a5aa)
+- [x] integration-review fixes (e986e1e) and warden hardening (dcf2992)
+- [ ] step 15 Gate A0: items 1-3 pass, item 4 vacuous for the electricity series (fffb9b2, c26fd97, b6e7556, d5cf595; `docs/gates/A0.md`). The gate was not re-run after dcf2992.
+
+⛔ **Gate A0 not passed — waits on the owner's Q27 (series settings) and Q26 (start rule) in OQ.md**
+## Milestone A1 — operators, scorer, baselines
+- [ ] not started; owner first: Q9 to Q13, encoder network access
+
+⛔ **Gate A1 — baselines in ledger, contract tests, T1-real on B1**
+## Milestone A2 — graph, search, plugin, isolation
+- [ ] not started; owner first: Q14 to Q19, a Docker host for the warden
+
+⛔ **Gate A2 — T2 + backend A/B, T1-expensive, red-team, plugin validate**
+## Milestone A3 — verifiers, reasons, manifest
+- [ ] not started; owner first: Q20 to Q22, CLINC150 and Covertype loaders
+
+⛔ **Gate A3 — T3; manifest v1 frozen**
+## Milestone A4 — ledger, warm start, packaging
+- [ ] not started; owner first: Q23 to Q24, G1
+
+⛔ **Gate A4 — T4, T5**
+
+---
+
+# Plan detail (moved from `docs/ROLLER.md`, 2026-12-12)
+
+
+This plan (formerly ROLLER) is the living plan for building AutoMaX: the milestone status board, the next action, a file-by-file plan for the current milestone, and the corrections and risks the build has adopted. It is updated after every step. `HANDOFF.md` stays the spec; `OQ.md` holds the owner's decisions.
 
 Last updated: 2026-10-07.
 
@@ -169,3 +207,4 @@ Results: `docs/gates/A0.md`.
 | 2026-10-05 | Created from the four-lens review. Planning done; A0 ready. `HANDOFF.md` 0.1.1 adds domain-neutral wording (D17). |
 | 2026-10-07 | Fix verification of the integration review: warden pins once, resolver isolated from vault paths, fingerprint ledger, fail-closed auto groups, group-level slice bounds (dcf2992). Pre-registered electricity diagnostic B run once: vacuous (start point, not risk). |
 | 2026-10-07 | A0 built on OQ defaults (D18) and corrections C1-C17 (D19): steps 1-15. Data/split, ACI/simulators and report/baseline were built in parallel worktrees, each adversarially reviewed with its findings fixed; an integration review of the orchestrator-written modules found a slice leak of calibration gold values, a grouped auto path certified at unit level, unimplemented call policies and budget bypasses, all fixed with tests (commit e986e1e). Decisions D20-D25. Gate results in `docs/gates/A0.md`. |
+| 2026-12-12 | `amx-001` fast-forwarded to d5cf595 and made the working branch (ROLLER R-01). This plan moved from `docs/ROLLER.md` to `TODO.md` and a milestone checklist added on top; ROLLER.md became the Finter-style backlog of rulings and OQ.md moved to the repo root (ROLLER R-02). No code changed. |
