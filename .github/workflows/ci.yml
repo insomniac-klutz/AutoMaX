@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [maestro, "claude/**"]
+    branches: [maestro, amx-001, "claude/**"]
   pull_request:
     branches: [maestro]
 jobs:

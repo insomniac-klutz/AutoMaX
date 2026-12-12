@@ -72,9 +72,8 @@ def slice_labels(
             dec = np.empty(order.size, dtype=np.int64)
             dec[order] = (np.arange(order.size) * N_QUANTILES) // max(order.size, 1)
             ranks[finite] = dec
-            return np.asarray(
-                [f"q{r + 1:02d}" if r >= 0 else OTHER for r in ranks.tolist()], dtype=str
-            )
+            labels: list[str] = [f"q{int(r) + 1:02d}" if r >= 0 else OTHER for r in ranks]
+            return np.asarray(labels, dtype=np.str_)
     lab = np.asarray([OTHER if x is None else str(x) for x in v.tolist()], dtype=object)
     uniq, counts = np.unique(lab.astype(str), return_counts=True)
     order = np.argsort(-counts, kind="stable")
