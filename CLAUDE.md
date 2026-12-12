@@ -156,7 +156,7 @@ Agent w/ name + model:"opus" (×N) → SendMessage (steer, shutdown_request) →
 A few things that trip people up:
 
 - `TeamCreate` and `TeamDelete` were removed in v2.1.178. The session is the team (`~/.claude/teams/session-<id>/`, auto-created, auto-cleaned). `team_name` on Agent is accepted and ignored.
-- What makes a teammate is `name` on the Agent call, plus `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in `.claude/settings.json` (not yet set in this repo; `.claude/settings*` is protected core here, so adding it needs an owner approval and a decision-log entry). `teammateMode: "tmux"` gives each one its own pane.
+- What makes a teammate is `name` on the Agent call, plus `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in `.claude/settings.json` (already set). `teammateMode: "tmux"` gives each one its own pane.
 - The Task tools (`TaskCreate`, `TaskGet`, `TaskUpdate`, `TaskList`) need `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` in the env. If `TaskCreate` isn't in your tool list, the shared board is off for this session. Teammates coordinate by message and final report instead.
 
 ### Tools
@@ -208,7 +208,7 @@ The cadence, in order:
 2. **Check test coverage.** New module = new test file, same name, same teammate. Changed module = its test file changed with it. Grep for the pairing.
 3. **Logic-check the code.** What does a missing value do here? Does the error contract match the caller's expectation? Run the suite yourself.
 4. **Fix small things, ask about big things.** Under 20 lines (a name, a guard, a docstring), fix it. A design call or behavior change, ask the user.
-5. **Then commit.** Every OQ.md entry and ROLLER.md item with your session tag must be ticked first. House format, grouped by change. Run `make check` first; the pre-commit hook runs ruff and mypy, not the tests.
+5. **Then commit.** Every OQ.md entry and ROLLER.md item with your session tag must be ticked first. House format, grouped by change. The pre-commit hook runs the suite.
 
 The order matters: you can't logic-check a diff you haven't read, you can't commit what you haven't tested, and you can't commit around an open question.
 
@@ -356,12 +356,12 @@ make e2e-small                                          # offline end-to-end run
 
 ### Pre-commit Hook
 
-A pre-commit hook (`.pre-commit-config.yaml`) runs ruff and mypy before every commit. Lint or types fail, commit rejected. It does not run the tests, so `make check` before every commit is on you. No `--no-verify`.
+A pre-commit hook runs ruff and mypy (`.pre-commit-config.yaml`), then `uv run --extra dev pytest tests/unit tests/property -q`, before every commit. Lint, types or tests fail, commit rejected. No `--no-verify`.
 
 Install after a fresh clone:
 ```bash
 uv sync --extra dev
-uv run --extra dev pre-commit install
+bash scripts/install-hooks.sh
 ```
 
 ---

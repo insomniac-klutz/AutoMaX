@@ -1190,6 +1190,7 @@ Sizes: S/M/L/XL are relative effort. **Do not skip a gate.**
 | D23 | Report wording (2026-10-07): the word "certified" is withheld for `none`, `holdout_empirical` and `long_run_frequency` guarantees (D15: ACI covers interval miscoverage only). |
 | D24 | A0 warden (2026-10-07). It reads the TaskSpec and manifest from the vault snapshot, never the agent-writable run dir. It spends the certify call before reading any calibration label. It runs the resolver as a subprocess on inputs only, with a scrubbed single-threaded environment. T1-real-cheap uses calib-only, regime-respecting halvings and fails grossly only when the lower-bound proxy rate exceeds 0.05 + δ_j + 3 SE; it also needs one band certified in at least 10% of resplits. Provisional A0 commands: `amx baseline` and `amx warden issue-token`. |
 | D25 | Domain-blind lint (2026-10-07): `docs/domain_blocklist.txt` plus dataset names and columns collected from `datasets/`, matched as whole words over `src/`, with an allowlist for amx's own generic column names and ordinary English. |
+| D26 | Claude settings and test hook (2026-12-12, owner: "Copy over settings file and test hooks."). `.claude/settings.json` copied from Finter: agent-teams and todo-tool env, tmux teammates, model pin, allow list. `scripts/install-hooks.sh` installs one pre-commit hook that runs ruff + mypy and then the unit and property tests. OQ "Repo setup", ROLLER R-03. |
 
 ---
 

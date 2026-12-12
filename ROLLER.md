@@ -20,4 +20,7 @@ Shape of an item:
   Landed: d5cf595 — fast-forward push to `amx-001` on 2026-12-12, no new commit; `maestro` still at 46073e0.
 - [x] [s:d63eb4d6] R-02 — CLAUDE.md from Finter (`ft-001` 0faa68e) with AutoMaX's own rules kept as the first section; `docs/OQ.md` and `docs/ROLLER.md` reshaped to Finter's ledger shape at the repo root; the build plan moved from ROLLER into TODO.md; path references updated in README.md, HANDOFF.md, Makefile, datasets/README.md and docs/gates/A0.md.
   OQ: Repo setup — "Should AutoMaX run on Finter's CLAUDE.md"
-  Landed: add : finter-style claude.md with oq, roller and todo ledgers
+  Landed: 98f1677 — add : finter-style claude.md with oq, roller and todo ledgers (2026-12-12)
+- [x] [s:d63eb4d6] R-03 — `.claude/settings.json` copied verbatim from Finter `ft-001`; `scripts/install-hooks.sh` ported (ruff + mypy via pre-commit, then unit + property tests; Finter's scratchpad and primera suites dropped); CLAUDE.md's agent-teams, commit-step and hook lines back to Finter's meaning.
+  OQ: Repo setup — "Finter's `.claude/settings.json`"
+  Landed: add : finter claude settings and test pre-commit hook

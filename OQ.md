@@ -254,4 +254,9 @@ Defaults D18 apply to G1 to G3 and Q1 to Q8; nothing above has been answered yet
 - [x] [s:d63eb4d6] Should AutoMaX run on Finter's CLAUDE.md and its OQ.md / ROLLER.md ledgers?
   Options: (a) port Finter's CLAUDE.md (AutoMaX's own rules kept in their own section), reshape OQ.md and ROLLER.md to Finter's shape at the repo root, and move the milestone build plan out of ROLLER.md into TODO.md, losing nothing; (b) keep AutoMaX's October docs as they were.
   **Assumed:** (a). **Recommend:** (a). Finter's ROLLER.md is a backlog of rulings, not a plan, so the plan needs its own file, and Finter keeps it in TODO.md.
-  Ruled 2026-12-12: (a) — the owner: "copy claude.md from Finter project and paste it here. We need to have oq.md and roller.md just like we have in Finter." Source: Finter `ft-001` at 0faa68e. ROLLER: R-02. Landed: add : finter-style claude.md with oq, roller and todo ledgers.
+  Ruled 2026-12-12: (a) — the owner: "copy claude.md from Finter project and paste it here. We need to have oq.md and roller.md just like we have in Finter." Source: Finter `ft-001` at 0faa68e. ROLLER: R-02. Landed 98f1677.
+
+- [x] [s:d63eb4d6] Finter's `.claude/settings.json` (agent teams, todo tools, tmux teammates, the opus model pin, its allow list) and its test hook (`scripts/install-hooks.sh`) were left out of R-02: `.claude/settings*` is protected core here, and AutoMaX's pre-commit ran ruff and mypy only. Copy them over?
+  Options: (a) copy settings.json verbatim and port the hook so it runs ruff + mypy and then the unit and property tests; (b) leave both out.
+  **Assumed:** (a). **Recommend:** (a); one hook installer, so the pre-commit framework and the test hook don't overwrite each other's `.git/hooks/pre-commit`.
+  Ruled 2026-12-12: (a) — the owner: "Copy over settings file and test hooks." Decision D26 in HANDOFF 17.2. ROLLER: R-03. Landed: add : finter claude settings and test pre-commit hook.
