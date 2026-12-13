@@ -13,8 +13,10 @@ Project-specific rules live in PROJECT.md and win over this file.
 
 ## Agent teams
 
+The agent-team workflow below is the default way of working for any complex task.
 You are the lead. You coordinate, review and commit. You write no implementation code, except a single-file change under 20 lines the user tells you to do.
 
+- Requires `"env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }` in `.claude/settings.json`. `teammateMode: "tmux"` gives each teammate its own pane.
 - Teammate = `Agent({ name, subagent_type: "general-purpose", model: "opus", prompt })`. `name` makes it a teammate (mailbox, roster, pane). Never spawn an unnamed Agent.
 - Always pass `model: "opus"`. Fable only if the user asks.
 - Steer with `SendMessage({ to, message })`. End with `{ type: "shutdown_request" }`.
